@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <path
+    d="M252 420 Q 382 270 512 420 T 772 420"
+    fill="none"
+    stroke="#2DD4BF"
+    stroke-width="58"
+    stroke-linecap="round"
+    opacity=".38"
+  />
+  <path
+    d="M252 580 Q 382 430 512 580 T 772 580"
+    fill="none"
+    stroke="#2DD4BF"
+    stroke-width="64"
+    stroke-linecap="round"
+  />
+</svg>

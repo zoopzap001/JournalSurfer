@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Journal Surfer</string>
+    <string name="title_activity_main">Journal Surfer</string>
+    <string name="package_name">com.journalsurfer.app</string>
+    <string name="custom_url_scheme">com.journalsurfer.app</string>
+</resources>

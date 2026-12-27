@@ -1,0 +1,188 @@
+:root {
+  --font-sans: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, 'Inter',
+    'Helvetica Neue', Arial, sans-serif;
+  --font-serif: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', 'Roboto Mono', Consolas,
+    monospace;
+
+  --radius-card: 24px;
+  --radius-pill: 999px;
+  --safe-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --safe-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+
+  font-family: var(--font-sans);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0a0a0b;
+  --bg-glow: rgba(244, 63, 94, 0.08);
+  --surface: #141416;
+  --surface-2: #1b1b1f;
+  --surface-3: #232327;
+  --border: #27272a;
+  --border-strong: #3f3f46;
+  --text: #f4f4f5;
+  --muted: #a1a1aa;
+  --faint: #71717a;
+  --accent: #f43f5e;
+  --accent-strong: #fb7185;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(244, 63, 94, 0.12);
+  --accent-border: rgba(244, 63, 94, 0.32);
+  --amber: #fbbf24;
+  --amber-soft: rgba(251, 191, 36, 0.12);
+  --amber-border: rgba(251, 191, 36, 0.28);
+  --danger: #fb7185;
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03) inset,
+    0 24px 50px -30px rgba(0, 0, 0, 0.75);
+  --shadow-sheet: 0 -30px 80px -30px rgba(0, 0, 0, 0.9);
+  --overlay: rgba(0, 0, 0, 0.72);
+  --shimmer-base: rgba(244, 244, 245, 0.05);
+  --shimmer-highlight: rgba(244, 244, 245, 0.11);
+  --scroll-thumb: #3f3f46;
+}
+
+:root[data-theme='oled'] {
+  color-scheme: dark;
+  --bg: #000000;
+  --bg-glow: rgba(244, 63, 94, 0.06);
+  --surface: #0b0b0d;
+  --surface-2: #141416;
+  --surface-3: #1c1c1f;
+  --border: #1f1f23;
+  --border-strong: #333338;
+  --text: #f4f4f5;
+  --muted: #a1a1aa;
+  --faint: #71717a;
+  --accent: #f43f5e;
+  --accent-strong: #fb7185;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(244, 63, 94, 0.12);
+  --accent-border: rgba(244, 63, 94, 0.3);
+  --amber: #fbbf24;
+  --amber-soft: rgba(251, 191, 36, 0.12);
+  --amber-border: rgba(251, 191, 36, 0.28);
+  --danger: #fb7185;
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03) inset,
+    0 24px 50px -30px rgba(0, 0, 0, 0.9);
+  --shadow-sheet: 0 -30px 80px -30px rgba(0, 0, 0, 0.95);
+  --overlay: rgba(0, 0, 0, 0.82);
+  --shimmer-base: rgba(244, 244, 245, 0.04);
+  --shimmer-highlight: rgba(244, 244, 245, 0.1);
+  --scroll-thumb: #333338;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f1f2f4;
+  --bg-glow: rgba(230, 57, 70, 0.06);
+  --surface: #ffffff;
+  --surface-2: #f7f7f8;
+  --surface-3: #f1f2f4;
+  --border: #e5e7eb;
+  --border-strong: #d1d5db;
+  --text: #111827;
+  --muted: #6b7280;
+  --faint: #9ca3af;
+  --accent: #e63946;
+  --accent-strong: #c81e2d;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(230, 57, 70, 0.08);
+  --accent-border: rgba(230, 57, 70, 0.24);
+  --amber: #d97706;
+  --amber-soft: rgba(217, 119, 6, 0.1);
+  --amber-border: rgba(217, 119, 6, 0.26);
+  --danger: #dc2626;
+  --shadow-card: 0 1px 2px rgba(17, 24, 39, 0.04),
+    0 18px 40px -28px rgba(17, 24, 39, 0.18);
+  --shadow-sheet: 0 -20px 60px -30px rgba(17, 24, 39, 0.25);
+  --overlay: rgba(17, 24, 39, 0.35);
+  --shimmer-base: rgba(17, 24, 39, 0.05);
+  --shimmer-highlight: rgba(17, 24, 39, 0.09);
+  --scroll-thumb: #d1d5db;
+}
+
+/* Matte grain overlay for dark/oled surfaces. Applied as a pseudo element by .grain-surface. */
+.grain-surface {
+  position: relative;
+}
+.grain-surface::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.9'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  border-radius: inherit;
+}
+:root[data-theme='light'] .grain-surface::after {
+  opacity: 0.015;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  height: 100dvh;
+  overscroll-behavior-y: none;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior-y: none;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
